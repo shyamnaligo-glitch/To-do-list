@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced To-Do List with Calendar</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#504b55,#2575fc);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:12px;
+width:420px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.input-section{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input{
+padding:8px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px;
+border:none;
+background:#2575fc;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#1b5edb;
+}
+
+ul{
+list-style:none;
+padding:0;
+margin-top:20px;
+max-height:300px;
+overflow-y:auto;
+}
+
+li{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#f2f2f2;
+padding:10px;
+margin-bottom:10px;
+border-radius:6px;
+}
+
+.completed{
+text-decoration:line-through;
+color:gray;
+}
+
+.delete{
+background:red;
+color:white;
+border:none;
+padding:5px 10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.delete:hover{
+background:darkred;
+}
+
+.task-text{
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> Advanced To-Do List</h1>
+
+<div class="input-section">
+
+<input type="date" id="taskDate">
+
+<input type="time" id="taskTime">
+
+<input type="text" id="taskInput" placeholder="Enter your task">
+
+<button onclick="addTask()">Add Task</button>
+
+</div>
+
+<ul id="taskList"></ul>
+
+</div>
+
+
+<script>
+
+function addTask(){
+
+const date=document.getElementById("taskDate").value;
+const time=document.getElementById("taskTime").value;
+const task=document.getElementById("taskInput").value;
+
+if(task===""){
+alert("Please enter a task");
+return;
+}
+
+const li=document.createElement("li");
+
+li.innerHTML=`
+<span class="task-text" onclick="toggleTask(this)">
+📅 ${date} ⏰ ${time} - ${task}
+</span>
+<button class="delete" onclick="deleteTask(this)">Delete</button>
+`;
+
+document.getElementById("taskList").appendChild(li);
+
+document.getElementById("taskInput").value="";
+}
+
+function toggleTask(element){
+element.classList.toggle("completed");
+}
+
+function deleteTask(btn){
+btn.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
